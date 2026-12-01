@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a78bfa">
+  <title>Spell &amp; Fill</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Top bar: title, sound toggle, settings, coins ===== -->
+  <header class="app-header">
+    <h1 class="app-title">Spell <span class="amp">&amp;</span> Fill</h1>
+    <div class="header-actions">
+      <button id="home-btn" class="icon-btn home-btn" type="button" aria-label="Go to home" title="Home">🏠</button>
+      <button id="sound-toggle" class="sound-btn on" type="button" aria-pressed="true" aria-label="Toggle sound">
+        <span id="sound-icon" aria-hidden="true">🔊</span>
+        <span id="sound-label">Sound ON</span>
+      </button>
+      <button id="settings-btn" class="icon-btn" type="button" aria-label="Settings">⚙️</button>
+      <div id="coin-badge" class="coin-badge" aria-label="Coin balance">
+        <span aria-hidden="true">🪙</span>
+        <span id="coin-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ===== HOME / START PAGE ===== -->
+    <section id="page-home" class="home-screen">
+      <div class="home-hero">
+        <div class="home-sparkles" aria-hidden="true">✦　✧　★　✦</div>
+        <div class="home-logo" aria-hidden="true">🎨</div>
+        <p class="home-kicker">A colourful little adventure</p>
+        <h2>Spell <span>&amp;</span> Fill</h2>
+        <p class="home-description">Guess the word, colour the picture, and make every puzzle bright!</p>
+        <div class="home-preview" aria-hidden="true"><span>🌈</span><span>🦋</span><span>🐸</span><span>🌼</span><span>⭐</span></div>
+        <button id="start-game-btn" class="btn primary home-start" type="button">Start Playing <span aria-hidden="true">▶</span></button>
+        <p class="home-footnote">50 pictures · Fun clues · Unlockable colours</p>
+      </div>
+    </section>
+
+    <!-- ===== PAGE 1: the game ===== -->
+    <section id="page-game" class="page active">
+      <div class="game-layout">
+
+        <div class="play-area">
+          <div class="progress-row">
+            <div class="progress-top">
+              <span id="picture-label" class="picture-label"></span>
+              <span id="difficulty-badge" class="badge easy">easy</span>
+            </div>
+            <div class="bar-track" role="progressbar" aria-label="Letters found">
+              <div id="progress-fill" class="bar-fill"></div>
+            </div>
+            <div id="progress-text" class="progress-text"></div>
+          </div>
+
+          <div class="sketch-card">
+            <svg id="sketch" class="sketch" viewBox="0 0 200 200" role="img" aria-label="Colouring sketch"></svg>
+            <div id="confetti" class="confetti" aria-hidden="true"></div>
+          </div>
+
+          <div id="clue-banner" class="clue-banner" hidden></div>
+
+          <div id="word-slots" class="word-slots" role="group"></div>
+          <div id="wrong-letters" class="wrong-letters"></div>
+
+          <div id="result-panel" class="result-panel" hidden>
+            <div class="result-title">🎉 You solved it!</div>
+            <div id="result-word" class="result-word"></div>
+            <div id="result-reward" class="result-reward"></div>
+            <button id="next-btn" class="btn primary wide" type="button">Next Picture ▶</button>
+          </div>
+        </div>
+
+        <div class="control-area">
+          <div id="keypad" class="keypad" aria-label="Letter keypad"></div>
+          <div class="card color-row">
+            <div class="row-title">Colour to use</div>
+            <div id="color-picker" class="color-picker"></div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== PAGE 2: clues ===== -->
+    <section id="page-clues" class="page" hidden>
+      <h2 class="page-title">Clues</h2>
+      <div id="clues-content"></div>
+    </section>
+
+    <!-- ===== PAGE 3: progress ===== -->
+    <section id="page-progress" class="page" hidden>
+      <h2 class="page-title">Progress</h2>
+      <div id="progress-content"></div>
+    </section>
+
+    <!-- ===== PAGE 4: colour shop ===== -->
+    <section id="page-colors" class="page" hidden>
+      <h2 class="page-title">Colours</h2>
+      <div id="colors-content"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== Bottom navigation ===== -->
+  <nav class="bottom-nav" aria-label="Main">
+    <button id="nav-game" class="nav-btn active" type="button"><span class="nav-icon" aria-hidden="true">🎮</span><span>Game</span></button>
+    <button id="nav-clues" class="nav-btn" type="button"><span class="nav-icon" aria-hidden="true">💡</span><span>Clues</span></button>
+    <button id="nav-progress" class="nav-btn" type="button"><span class="nav-icon" aria-hidden="true">📊</span><span>Progress</span></button>
+    <button id="nav-colors" class="nav-btn" type="button"><span class="nav-icon" aria-hidden="true">🎨</span><span>Colours</span></button>
+  </nav>
+
+  <!-- ===== Pop-up dialog (confirmations, settings) ===== -->
+  <div id="modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title" class="modal-title"></h2>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- ===== Short messages ===== -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- puzzles.js must load before script.js. Extra word packs go in between. -->
+  <script src="puzzles.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
